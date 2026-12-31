@@ -1,0 +1,7 @@
+[gd_resource type="Theme" format=3 uid="uid://b6q5fcm3a48on"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sng8c"]
+
+[resource]
+SegmentedBar/base_type = &"ProgressBar"
+SegmentedBar/styles/background = SubResource("StyleBoxFlat_sng8c")

@@ -3,6 +3,7 @@
 [ext_resource type="AudioStream" uid="uid://vlwja0fjvu17" path="res://assets/audio/music/07.ogg" id="1_52dl1"]
 [ext_resource type="Texture2D" uid="uid://d1o5iavmu57qq" path="res://assets/textures/icon.svg" id="2_52dl1"]
 [ext_resource type="PackedScene" uid="uid://cvedu4bsduc52" path="res://source/monsters/player/player.tscn" id="3_52dl1"]
+[ext_resource type="Material" uid="uid://dpm7hpy6w4oql" path="res://assets/materials/canvas_item_add.tres" id="4_lv33h"]
 
 [sub_resource type="PhysicalSkyMaterial" id="PhysicalSkyMaterial_f6kva"]
 
@@ -25,13 +26,41 @@ texture_filter = 5
 [sub_resource type="BoxShape3D" id="BoxShape3D_t4coc"]
 size = Vector3(99, 99, 99)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_52dl1"]
-cull_mode = 2
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sq4pi"]
+bg_color = Color(1, 1, 1, 1)
+draw_center = false
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.24705882, 0.7294118, 1, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+expand_margin_left = 1.0
+expand_margin_top = 1.0
+expand_margin_right = 1.0
+expand_margin_bottom = 1.0
 
-[sub_resource type="QuadMesh" id="QuadMesh_sukl3"]
-size = Vector2(2, 1)
-subdivide_width = 15
-subdivide_depth = 7
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2uaau"]
+bg_color = Color(0, 0.34117648, 1, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sukl3"]
+bg_color = Color(0, 0.5019608, 1, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.5019608, 0.7529412, 1, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
 
 [node name="Test" type="Node3D" unique_id=1419426252]
 
@@ -92,49 +121,40 @@ wind_source_path = NodePath(".")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=191991103]
 shape = SubResource("BoxShape3D_t4coc")
 
-[node name="SoftBody3D" type="SoftBody3D" parent="." unique_id=889493883]
-transform = Transform3D(-0.017977862, 0, 0.9998384, 0, 1, 0, -0.9998384, 0, -0.017977862, -3.5762787e-07, 0.80838794, -1.813632)
-material_override = SubResource("StandardMaterial3D_52dl1")
-mesh = SubResource("QuadMesh_sukl3")
-total_mass = 0.473
-linear_stiffness = 0.21
-pinned_points = [152, 16, 135, 151, 149, 118, 101, 150, 148, 84, 67, 50, 33]
-attachments/0/point_index = 152
-attachments/0/spatial_attachment_path = NodePath("")
-attachments/0/offset = Vector3(0, 0, 0)
-attachments/1/point_index = 16
-attachments/1/spatial_attachment_path = NodePath("")
-attachments/1/offset = Vector3(0, 0, 0)
-attachments/2/point_index = 135
-attachments/2/spatial_attachment_path = NodePath("")
-attachments/2/offset = Vector3(0, 0, 0)
-attachments/3/point_index = 151
-attachments/3/spatial_attachment_path = NodePath("")
-attachments/3/offset = Vector3(0, 0, 0)
-attachments/4/point_index = 149
-attachments/4/spatial_attachment_path = NodePath("")
-attachments/4/offset = Vector3(0, 0, 0)
-attachments/5/point_index = 118
-attachments/5/spatial_attachment_path = NodePath("")
-attachments/5/offset = Vector3(0, 0, 0)
-attachments/6/point_index = 101
-attachments/6/spatial_attachment_path = NodePath("")
-attachments/6/offset = Vector3(0, 0, 0)
-attachments/7/point_index = 150
-attachments/7/spatial_attachment_path = NodePath("")
-attachments/7/offset = Vector3(0, 0, 0)
-attachments/8/point_index = 148
-attachments/8/spatial_attachment_path = NodePath("")
-attachments/8/offset = Vector3(0, 0, 0)
-attachments/9/point_index = 84
-attachments/9/spatial_attachment_path = NodePath("")
-attachments/9/offset = Vector3(0, 0, 0)
-attachments/10/point_index = 67
-attachments/10/spatial_attachment_path = NodePath("")
-attachments/10/offset = Vector3(0, 0, 0)
-attachments/11/point_index = 50
-attachments/11/spatial_attachment_path = NodePath("")
-attachments/11/offset = Vector3(0, 0, 0)
-attachments/12/point_index = 33
-attachments/12/spatial_attachment_path = NodePath("")
-attachments/12/offset = Vector3(0, 0, 0)
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=235156356]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="ProgressBar" type="ProgressBar" parent="MarginContainer" unique_id=1597637542]
+material = ExtResource("4_lv33h")
+custom_minimum_size = Vector2(128, 8)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_styles/background = SubResource("StyleBoxFlat_sq4pi")
+theme_override_styles/fill = SubResource("StyleBoxFlat_2uaau")
+value = 47.52
+show_percentage = false
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer" unique_id=783547630]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+
+[node name="Label2" type="Label" parent="MarginContainer/HBoxContainer" unique_id=1852444089]
+material = ExtResource("4_lv33h")
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_sukl3")
+text = "60x^10"
+
+[node name="Label" type="Label" parent="MarginContainer/HBoxContainer" unique_id=1718827022]
+material = ExtResource("4_lv33h")
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_sukl3")
+text = "G4"
